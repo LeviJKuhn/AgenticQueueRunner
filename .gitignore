@@ -1,0 +1,11 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Local settings and secrets
+queue.config.json
+.env
+.env.*

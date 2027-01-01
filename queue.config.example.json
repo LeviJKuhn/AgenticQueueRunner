@@ -1,0 +1,4 @@
+{
+  "vaultDir": "C:/path/to/AgenticQueueVault",
+  "stateDir": "C:/queue/state"
+}
