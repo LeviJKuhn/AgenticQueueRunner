@@ -49,7 +49,7 @@ prompts/
 ## Choices the design doc leaves open
 
 - **A missing or unreadable dependency** makes an item wait with the reason in `waiting`, so fixing the link is enough to release it. Only a cycle or a dropped dependency blocks.
-- **Unticking `ready` on a queued item** stops it from being picked. It stays in `Queued`.
+- **Unticking `ready` on a queued item** sends it back to `Filed`. Once an item is `Active`, unticking `ready` does nothing; use `paused` or `dropped`.
 - **Priority is inherited only from items that could run.** A paused, blocked or not-ready item doesn't push its dependencies forward.
 - **"Oldest" means the `created` date,** then the name, because notes don't record when they were queued.
 - **Unblocking by hand:** set `status` back to `queued`, and the next run moves the note and clears `blocked_reason`.

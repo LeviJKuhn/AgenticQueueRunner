@@ -4,6 +4,8 @@ import type { Verdict } from './pick.ts';
 
 /** The runner-owned properties an item should have after this run. A pure function. */
 export function planChanges(item: WorkItem, verdict: Verdict | undefined): RunnerChanges {
+  // Unticking ready takes an item back out of the queue, unless work on it has already started.
+  if (item.status === 'queued' && !item.ready && !item.dropped) return { status: 'filed', waiting: null, blocked_reason: null };
   if (!isQueued(item)) return {};
   switch (verdict?.kind) {
     case 'ready':

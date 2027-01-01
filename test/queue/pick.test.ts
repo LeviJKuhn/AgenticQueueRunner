@@ -100,7 +100,9 @@ describe('dependencies', () => {
   test('the reason says when a dependency needs the human', () => {
     assert.deepEqual(verdict(a, item('b', { status: 'blocked' })), { kind: 'waiting', reason: 'b (blocked)' });
     assert.deepEqual(verdict(a, item('b', { paused: true })), { kind: 'waiting', reason: 'b (paused)' });
-    assert.deepEqual(verdict(a, item('b', { status: 'filed', ready: false })), { kind: 'waiting', reason: 'b (not ready)' });
+    for (const status of ['filed', 'queued'] as const) {
+      assert.deepEqual(verdict(a, item('b', { status, ready: false })), { kind: 'waiting', reason: 'b (not ready)' });
+    }
   });
 
   test('a waiting item does not hold up the others', () => {

@@ -85,7 +85,7 @@ function waitReason<T extends WorkItem>(item: T, graph: DependencyGraph<T>, newl
     else if (found.status === 'merged') continue;
     else if (found.status === 'blocked' || newlyBlocked.has(found)) reasons.add(`${found.name} (blocked)`);
     else if (found.paused) reasons.add(`${found.name} (paused)`);
-    else if (found.status === 'filed' && !found.ready) reasons.add(`${found.name} (not ready)`);
+    else if (!found.ready && (found.status === 'filed' || found.status === 'queued')) reasons.add(`${found.name} (not ready)`);
     else reasons.add(found.name);
   }
   return reasons.size > 0 ? [...reasons].join(', ') : null;

@@ -61,6 +61,16 @@ test('a second run has nothing left to update', (t) => {
   assert.doesNotMatch(runQueue(vault).output, /Updated/);
 });
 
+test('unticking ready sends a queued item back to Filed, but leaves an active one alone', (t) => {
+  const vault = new TestVault(t);
+  const unticked = (properties: string) => note(properties).replace('ready: true', 'ready: false');
+  vault.write('Queued/A.md', unticked('status: queued\nwaiting: B\n'));
+  vault.write('Active/C.md', unticked('status: active\n'));
+  assert.equal(runQueue(vault).next, 'C');
+  assert.equal(vault.read('Filed/A.md'), unticked('status: filed\nwaiting:\n'));
+  assert.equal(vault.read('Active/C.md'), unticked('status: active\n'));
+});
+
 test('setting a blocked item back to queued by hand puts it back in the queue', (t) => {
   const vault = new TestVault(t);
   vault.write('For You/A.md', note('status: queued\nblocked_reason: old\n'));
